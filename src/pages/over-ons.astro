@@ -1,28 +1,76 @@
 ---
-import BlockAboutStory from '@/components/blocks/BlockAboutStory.astro'
-import BlockAboutValues from '@/components/blocks/BlockAboutValues.astro'
-import BlockContactCta from '@/components/blocks/BlockContactCta.astro'
+import AppIcon from '@/components/app/icon/AppIcon.astro'
+import AppPortrait from '@/components/app/portrait/AppPortrait.astro'
+import AppSectionHeader from '@/components/app/section/AppSectionHeader.astro'
+import BlockCta from '@/components/blocks/BlockCta.astro'
 import BlockPageHero from '@/components/blocks/BlockPageHero.astro'
+import { site, values } from '@/data/site'
 import Layout from '@/layouts/Layout.astro'
 ---
 
 <Layout
-  title="Over Vibefusion — klein team voor grote ideeën"
-  description="Maak kennis met Vibefusion: een kleine digitale studio die strategie, design en techniek samenbrengt in websites met karakter."
+  title="Over ons"
+  description={`${site.name} bouwt snelle, professionele websites voor lokale zaken in ${site.region}. Persoonlijk, eerlijk en met vaste prijzen.`}
 >
   <BlockPageHero
-    eyebrow="Over Vibefusion"
-    title="Een klein team voor grote ideeën."
-    description="We zijn een digitale studio die organisaties helpt om hun verhaal om te zetten in een online ervaring met karakter—helder bedacht, sterk vormgegeven en slim gebouwd."
-    primaryAction={{ label: 'Zo werken we', href: '/werkwijze' }}
-    secondaryAction={{ label: 'Maak kennis', href: '/contact' }}
-    variant="dark"
+    eyebrow="Over ons"
+    title="Websites voor ondernemers die het verschil maken in hun buurt."
+    description={`${site.name} helpt restaurants, winkels en zelfstandigen om online net zo professioneel over te komen als ze in het echt zijn.`}
   />
-  <BlockAboutStory />
-  <BlockAboutValues />
-  <BlockContactCta
-    eyebrow="Goed idee, goede klik"
-    title="Benieuwd wat we samen kunnen maken?"
-    description="Vertel ons over je organisatie en het idee dat je verder wilt brengen. Dan kijken we samen waar de mogelijkheden liggen."
-  />
+
+  <section class="section">
+    <div class="wrapper max-w-3xl">
+      <div class="space-y-5 text-lg leading-relaxed text-fg-muted">
+        <h2 class="text-3xl text-fg">Waarom {site.name}?</h2>
+        <p>
+          Veel kleine zaken hebben een verouderde website, of helemaal geen. Niet omdat ze het niet belangrijk vinden,
+          maar omdat het snel duur, technisch of onduidelijk wordt. Daar willen we verandering in brengen.
+        </p>
+        <p>
+          We bouwen websites die er professioneel uitzien, snel laden en eenvoudig te onderhouden zijn. Voor een
+          eerlijke, vooraf afgesproken prijs, en met heldere uitleg in plaats van technisch jargon.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-line bg-subtle">
+    <div class="wrapper">
+      <AppSectionHeader
+        eyebrow="Hoe we werken"
+        title="Waar je op kunt rekenen."
+      />
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {
+          values.map((value) => (
+            <article class="rounded-xl border border-line bg-surface p-6 shadow-xs">
+              <span class="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                <AppIcon name={value.icon} />
+              </span>
+              <h3 class="mt-5 text-base">{value.title}</h3>
+              <p class="mt-2 text-[0.9375rem] leading-relaxed text-fg-muted">{value.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrapper grid items-center gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+      <AppPortrait class="mx-auto w-full max-w-xs lg:max-w-sm" />
+
+      <!-- TODO: personalise this short introduction (background, why you started). -->
+      <div class="max-w-xl">
+        <p class="text-sm font-medium text-primary">Achter {site.name}</p>
+        <h2 class="mt-3 text-3xl">Eén vast gezicht, van start tot lancering.</h2>
+        <p class="mt-5 text-lg leading-relaxed text-fg-muted">
+          Achter {site.name} staat {site.founder}, webontwikkelaar uit de regio {site.region}. Daardoor spreek je altijd
+          met de persoon die je website ook echt bouwt: korte lijnen, snelle antwoorden en iemand die je zaak kent.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <BlockCta title="Zullen we eens kennismaken?" />
 </Layout>

@@ -1,0 +1,33 @@
+---
+import AppIcon from '@/components/app/icon/AppIcon.astro'
+import AppSectionHeader from '@/components/app/section/AppSectionHeader.astro'
+import { extras } from '@/data/site'
+---
+
+<section
+  id="extra"
+  class="section scroll-mt-16"
+>
+  <div class="wrapper">
+    <AppSectionHeader
+      eyebrow="Na de lancering"
+      title="Ook daarna helpen we je verder."
+      description="Een website is nooit echt af. Met deze diensten blijft die veilig, actueel en goed vindbaar, zonder dat jij er omkijken naar hebt."
+    />
+
+    <div class="mt-12 grid gap-4 md:grid-cols-3 lg:gap-6">
+      {
+        extras.map((extra) => (
+          <article class="flex flex-col rounded-xl border border-line bg-surface p-6 shadow-xs lg:p-8">
+            <span class="flex size-11 items-center justify-center rounded-lg bg-muted text-fg">
+              <AppIcon name={extra.icon} />
+            </span>
+            <h3 class="mt-6 text-lg">{extra.title}</h3>
+            <p class="mt-2 flex-1 leading-relaxed text-fg-muted">{extra.description}</p>
+            <p class="mt-6 text-sm font-medium text-primary-strong">{extra.price}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import BlockComparison from '@/components/blocks/BlockComparison.astro'
+import BlockCta from '@/components/blocks/BlockCta.astro'
+import BlockExtras from '@/components/blocks/BlockExtras.astro'
+import BlockFaq from '@/components/blocks/BlockFaq.astro'
+import BlockPackages from '@/components/blocks/BlockPackages.astro'
+import BlockProcess from '@/components/blocks/BlockProcess.astro'
+import Layout from '@/layouts/Layout.astro'
+---
+
+<Layout
+  title="Aanbod & prijzen"
+  description="Twee duidelijke pakketten: Essentieel vanaf €1.000 of Flexibel met eigen beheerpaneel vanaf €2.500. Plus hosting, onderhoud en lokale SEO."
+>
+  <BlockPackages headingLevel="h1" />
+  <BlockComparison />
+  <BlockExtras />
+  <BlockProcess />
+  <BlockFaq />
+  <div class="pt-20 lg:pt-28">
+    <BlockCta title="Twijfel je nog welk pakket bij je past?" />
+  </div>
+</Layout>

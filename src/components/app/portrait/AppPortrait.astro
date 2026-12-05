@@ -1,0 +1,47 @@
+---
+import { site } from '@/data/site'
+
+interface Props {
+  /** Path to a photo in /public. Until one is set, a branded placeholder is shown. */
+  src?: string
+  class?: string
+}
+
+// TODO: add a portrait photo to /public (e.g. /founder.jpg) and set it as the default here.
+const { src, class: className } = Astro.props
+---
+
+<div class:list={['relative aspect-4/5 overflow-hidden rounded-2xl bg-brand-100 ring-1 ring-line', className]}>
+  {
+    src ? (
+      <img
+        src={src}
+        alt={`Portret van ${site.founder}`}
+        class="size-full object-cover"
+        loading="lazy"
+      />
+    ) : (
+      <div
+        class="flex size-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_35%,var(--color-brand-200),var(--color-brand-100)_70%)]"
+        aria-hidden="true"
+      >
+        <span class="flex size-28 items-center justify-center rounded-full bg-primary text-5xl font-semibold text-white shadow-lg">
+          {site.founder.charAt(0)}
+        </span>
+        <span class="mt-4 text-sm font-medium text-primary-strong">Foto volgt</span>
+      </div>
+    )
+  }
+  <div
+    class="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-xl bg-surface/90 px-4 py-3 shadow-md backdrop-blur"
+  >
+    <span>
+      <span class="block text-sm font-semibold text-fg">{site.founder}</span>
+      <span class="block text-xs text-fg-subtle">Oprichter, {site.name}</span>
+    </span>
+    <span class="flex items-center gap-1.5 text-xs font-medium text-success-700">
+      <span class="size-2 rounded-full bg-success-600"></span>
+      Beschikbaar
+    </span>
+  </div>
+</div>

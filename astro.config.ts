@@ -12,151 +12,25 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // Old URLs from the previous site structure.
+  redirects: {
+    '/websites': '/aanbod',
+    '/werkwijze': '/aanbod#werkwijze',
+    '/cases': '/werk',
+    '/over-mij': '/over-ons',
+  },
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Alegreya',
-      cssVariable: '--font-display',
+      name: 'Geist',
+      cssVariable: '--font-geist',
+      fallbacks: ['ui-sans-serif', 'system-ui', 'sans-serif'],
       options: {
         variants: [
           {
-            src: ['./src/assets/fonts/alegreya-latin-400-normal.woff2'],
-            weight: '400',
+            src: ['./src/assets/fonts/geist-latin-wght-normal.woff2'],
+            weight: '100 900',
             style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-400-italic.woff2'],
-            weight: '400',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-500-normal.woff2'],
-            weight: '500',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-500-italic.woff2'],
-            weight: '500',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-600-normal.woff2'],
-            weight: '600',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-600-italic.woff2'],
-            weight: '600',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-700-normal.woff2'],
-            weight: '700',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-700-italic.woff2'],
-            weight: '700',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-800-normal.woff2'],
-            weight: '800',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-800-italic.woff2'],
-            weight: '800',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-900-normal.woff2'],
-            weight: '900',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-latin-900-italic.woff2'],
-            weight: '900',
-            style: 'italic',
-          },
-        ],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Alegreya Sans',
-      cssVariable: '--font-body',
-      options: {
-        variants: [
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-100-normal.woff2'],
-            weight: '100',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-100-italic.woff2'],
-            weight: '100',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-300-normal.woff2'],
-            weight: '300',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-300-italic.woff2'],
-            weight: '300',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-400-normal.woff2'],
-            weight: '400',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-400-italic.woff2'],
-            weight: '400',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-500-normal.woff2'],
-            weight: '500',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-500-italic.woff2'],
-            weight: '500',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-700-normal.woff2'],
-            weight: '700',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-700-italic.woff2'],
-            weight: '700',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-800-normal.woff2'],
-            weight: '800',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-800-italic.woff2'],
-            weight: '800',
-            style: 'italic',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-900-normal.woff2'],
-            weight: '900',
-            style: 'normal',
-          },
-          {
-            src: ['./src/assets/fonts/alegreya-sans-latin-900-italic.woff2'],
-            weight: '900',
-            style: 'italic',
           },
         ],
       },

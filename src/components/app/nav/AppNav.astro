@@ -1,14 +1,33 @@
 ---
-import AppNavLink from '@/components/app/nav/AppNavLink.astro'
+import { navigation } from '@/data/site'
+
+interface Props {
+  layout?: 'horizontal' | 'vertical'
+}
+
+const { layout = 'horizontal' } = Astro.props
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/'
+const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 ---
 
-<nav aria-label="Primary navigation">
-  <ul class="flex flex-col gap-3 lg:flex-row lg:gap-6">
-    <AppNavLink href="/"> Home </AppNavLink>
-    <AppNavLink href="/websites"> Websites </AppNavLink>
-    <AppNavLink href="/cases"> Cases </AppNavLink>
-    <AppNavLink href="/werkwijze"> Werkwijze </AppNavLink>
-    <AppNavLink href="/over-ons"> Over ons </AppNavLink>
-    <AppNavLink href="/contact"> Contact </AppNavLink>
+<nav aria-label="Hoofdnavigatie">
+  <ul class:list={['flex', layout === 'horizontal' ? 'items-center gap-1' : 'flex-col gap-1']}>
+    {
+      navigation.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'flex rounded-md font-medium transition-colors',
+              layout === 'horizontal' ? 'px-3 py-2 text-sm' : 'px-3 py-3 text-base',
+              isActive(item.href) ? 'text-fg' : 'text-fg-muted hover:bg-muted hover:text-fg',
+            ]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
   </ul>
 </nav>

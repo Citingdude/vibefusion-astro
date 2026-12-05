@@ -2,6 +2,7 @@
 import { Font } from 'astro:assets'
 import AppFooter from '@/components/app/footer/AppFooter.astro'
 import AppHeader from '@/components/app/header/AppHeader.astro'
+import { site } from '@/data/site'
 import '@/styles/global.css'
 
 interface Props {
@@ -9,34 +10,68 @@ interface Props {
   description?: string
 }
 
-const {
-  title = 'Vibefusion — digitale ervaringen met karakter',
-  description = 'Websites met karakter, gemaakt vanuit heldere strategie, sterk design en slimme techniek.',
-} = Astro.props
+const { title, description = site.description } = Astro.props
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline} in ${site.region}`
 ---
 
-<html lang="nl">
+<html lang="nl-BE">
   <head>
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width"
+      content="width=device-width, initial-scale=1"
     />
     <meta
       name="generator"
       content={Astro.generator}
     />
-    <Font cssVariable="--font-display" />
-    <Font cssVariable="--font-body" />
-    <title>{title}</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+    />
+    <Font
+      cssVariable="--font-geist"
+      preload
+    />
+    <title>{fullTitle}</title>
     <meta
       name="description"
       content={description}
     />
+    <meta
+      property="og:title"
+      content={fullTitle}
+    />
+    <meta
+      property="og:description"
+      content={description}
+    />
+    <meta
+      property="og:type"
+      content="website"
+    />
+    <meta
+      property="og:locale"
+      content="nl_BE"
+    />
   </head>
-  <body>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only rounded-md bg-primary px-4 py-2 text-primary-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60"
+    >
+      Naar de inhoud
+    </a>
     <AppHeader />
-    <main>
+    <main
+      id="main"
+      class="flex-1"
+    >
       <slot />
     </main>
     <AppFooter />

@@ -4,14 +4,10 @@ import type { HTMLAttributes } from 'astro/types'
 type AnchorAttributes = Omit<HTMLAttributes<'a'>, 'href' | 'target' | 'rel'>
 type ButtonAttributes = Omit<HTMLAttributes<'button'>, 'type'>
 
-type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'outline' | 'ghost'
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'inverted'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
 interface Props extends AnchorAttributes, ButtonAttributes {
-  /**
-   * Semantic button treatment. Colours are defined by the shared Tailwind
-   * design tokens, rather than by individual colour names.
-   */
   variant?: ButtonVariant
   size?: ButtonSize
   href?: string | URL
@@ -31,23 +27,21 @@ const {
   ...attributes
 } = Astro.props
 
-const hasIconLeft = Astro.slots.has('icon-left')
-const hasIconRight = Astro.slots.has('icon-right')
-
-const buttonClasses = [
-  'inline-flex w-full items-center justify-center rounded-br-md rounded-tl-md font-display font-bold duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 sm:w-fit transition-all ease-out active:scale-98',
-  (hasIconLeft || hasIconRight) && 'gap-2',
+const classes = [
+  'group inline-flex items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap',
+  'transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.98]',
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+  'disabled:pointer-events-none disabled:opacity-50',
   {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-5 py-3 text-base',
-    lg: 'px-6 py-4 text-lg',
+    sm: 'h-9 px-3.5 text-sm',
+    md: 'h-11 px-5 text-[0.9375rem]',
+    lg: 'h-12 px-6 text-base',
   }[size],
   {
-    primary: 'bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active',
-    secondary: 'border border-border-default border-primary bg-primary/10 text-default hover:bg-primary/5',
-    tertiary: 'bg-neutral-950 text-neutral-0 hover:bg-neutral-900 active:bg-neutral-800',
-    outline: 'border border-primary text-default hover:bg-primary-subtle active:bg-primary-muted',
-    ghost: 'text-primary hover:bg-primary-subtle active:bg-primary-muted',
+    primary: 'bg-primary text-primary-fg shadow-sm hover:bg-primary-hover',
+    secondary: 'border border-line-strong bg-surface text-fg shadow-xs hover:border-neutral-400 hover:bg-subtle',
+    ghost: 'text-fg hover:bg-muted',
+    inverted: 'bg-white text-neutral-950 hover:bg-brand-100',
   }[variant],
 ]
 ---
@@ -57,23 +51,19 @@ const buttonClasses = [
     <a
       href={href}
       target={target}
-      rel={rel}
-      class:list={[buttonClasses, className]}
+      rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
+      class:list={[classes, className]}
       {...attributes}
     >
-      {hasIconLeft && <slot name="icon-left" />}
       <slot />
-      {hasIconRight && <slot name="icon-right" />}
     </a>
   ) : (
     <button
       type={type}
-      class:list={[buttonClasses, className]}
+      class:list={[classes, className]}
       {...attributes}
     >
-      {hasIconLeft && <slot name="icon-left" />}
       <slot />
-      {hasIconRight && <slot name="icon-right" />}
     </button>
   )
 }

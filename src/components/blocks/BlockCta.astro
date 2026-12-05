@@ -1,0 +1,48 @@
+---
+import AppButton from '@/components/app/button/AppButton.astro'
+import AppIcon from '@/components/app/icon/AppIcon.astro'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'Klaar voor een website waar je trots op bent?',
+  description = 'Plan een gratis en vrijblijvend gesprek. We luisteren naar je plannen en geven eerlijk advies, ook als dat betekent dat je nog geen nieuwe website nodig hebt.',
+} = Astro.props
+---
+
+<section class="pb-20 lg:pb-28">
+  <div class="wrapper">
+    <div class="relative isolate overflow-hidden rounded-2xl bg-primary px-6 py-14 text-center sm:px-12 lg:py-20">
+      <div
+        class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_0%,var(--color-brand-400),transparent_50%),radial-gradient(circle_at_90%_100%,var(--color-brand-800),transparent_55%)]"
+        aria-hidden="true"
+      >
+      </div>
+      <h2 class="mx-auto max-w-2xl text-3xl text-white sm:text-4xl">{title}</h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-brand-100">{description}</p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <AppButton
+          href="/contact"
+          variant="inverted"
+          size="lg"
+        >
+          Plan een gratis kennismaking
+          <AppIcon
+            name="arrow-right"
+            class="size-4 transition-transform group-hover:translate-x-0.5"
+          />
+        </AppButton>
+        <AppButton
+          href="/aanbod"
+          size="lg"
+          class="bg-white/10 text-white ring-1 ring-white/20 ring-inset hover:bg-white/15"
+        >
+          Bekijk prijzen
+        </AppButton>
+      </div>
+    </div>
+  </div>
+</section>

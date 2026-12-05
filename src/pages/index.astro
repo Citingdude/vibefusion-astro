@@ -1,16 +1,20 @@
 ---
-import Layout from '@/layouts/Layout.astro'
+import BlockAboutTeaser from '@/components/blocks/BlockAboutTeaser.astro'
+import BlockAudience from '@/components/blocks/BlockAudience.astro'
+import BlockCta from '@/components/blocks/BlockCta.astro'
 import BlockHero from '@/components/blocks/BlockHero.astro'
-import BlockProjects from '@/components/blocks/BlockProjects.astro'
+import BlockPackages from '@/components/blocks/BlockPackages.astro'
 import BlockProcess from '@/components/blocks/BlockProcess.astro'
-import BlockServices from '@/components/blocks/BlockServices.astro'
-import BlockContactCta from '@/components/blocks/BlockContactCta.astro'
+import BlockProjects from '@/components/blocks/BlockProjects.astro'
+import Layout from '@/layouts/Layout.astro'
 ---
 
-<Layout title="Vibefusion — digitale ervaringen met karakter">
+<Layout>
   <BlockHero />
-  <BlockServices />
-  <BlockProjects />
+  <BlockAudience />
+  <BlockPackages showOfferLink />
+  <BlockProjects limit={3} />
   <BlockProcess />
-  <BlockContactCta />
+  <BlockAboutTeaser />
+  <BlockCta />
 </Layout>

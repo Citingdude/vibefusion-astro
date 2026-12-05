@@ -1,111 +1,152 @@
 ---
+import AppBadge from '@/components/app/badge/AppBadge.astro'
 import AppButton from '@/components/app/button/AppButton.astro'
-import AppEyebrow from '@/components/app/eyebrow/AppEyebrow.astro'
-import IconArrowRight from '@/components/icons/IconArrowRight.astro'
+import AppIcon from '@/components/app/icon/AppIcon.astro'
+import { euro, packages, site } from '@/data/site'
 
-interface Props {
-  eyebrow?: string
-  title?: string
-  description?: string
-  primaryAction?: { label: string; href: string }
-  secondaryAction?: { label: string; href: string }
-}
-
-const {
-  eyebrow = 'Digitale ervaringen met karakter',
-  title = 'Websites die voelen als jouw merk.',
-  description = 'Van eerste idee tot een digitale ervaring die mensen bijblijft. We combineren heldere strategie, sterk design en slimme techniek.',
-  primaryAction = { label: 'Start een project', href: '/contact' },
-  secondaryAction = { label: 'Bekijk ons werk', href: '/cases' },
-} = Astro.props
+const lowestPrice = Math.min(...packages.map((pkg) => pkg.price))
+const benefits = [
+  'Vaste prijs, geen verrassingen',
+  'Eén persoonlijk aanspreekpunt',
+  'Snel, veilig en mobielvriendelijk',
+]
 ---
 
-<section class="relative isolate overflow-hidden bg-background py-16 sm:py-24 lg:py-32">
+<section class="relative isolate overflow-hidden">
+  <!-- Subtle grid + glow background -->
   <div
-    class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(circle_at_78%_28%,var(--ui-brand-100),transparent_27rem)]"
+    class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-neutral-100)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-neutral-100)_1px,transparent_1px)] mask-[radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)] bg-size-[3.5rem_3.5rem]"
+    aria-hidden="true"
   >
   </div>
   <div
-    class="pointer-events-none absolute right-[6%] top-16 -z-10 size-72 rounded-full border border-brand-200/70 sm:size-96 bg-brand/5"
+    class="absolute top-0 left-1/2 -z-10 h-120 w-5xl -translate-x-1/2 bg-[radial-gradient(closest-side,var(--color-brand-100),transparent)] opacity-80"
+    aria-hidden="true"
   >
   </div>
 
-  <div class="container grid items-center gap-14 lg:grid-cols-[1fr_0.86fr] lg:gap-20">
-    <div class="max-w-2xl">
-      <AppEyebrow
-        label={eyebrow}
-        class="mb-5"
-      />
-      <h1 class="max-w-xl text-5xl leading-none font-bold text-highlighted sm:text-6xl lg:text-7xl">
-        {title}
+  <div class="wrapper grid items-center gap-16 pt-16 pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-24 lg:pb-28">
+    <div>
+      <AppBadge dot>Websites voor lokale zaken in {site.region}</AppBadge>
+      <h1 class="mt-6 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+        Een professionele website voor jouw zaak.{' '}
+        <span class="text-fg-subtle">Zonder gedoe.</span>
       </h1>
-      <p class="mt-6 text-xl leading-relaxed text-toned sm:text-2xl">
-        {description}
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-fg-muted">
+        {site.name} bouwt snelle, moderne websites voor restaurants, winkels en zelfstandigen. Persoonlijk, betaalbaar en
+        vanaf <strong class="font-semibold text-fg">{euro(lowestPrice)}</strong>.
       </p>
 
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <AppButton
-          href={primaryAction.href}
+          href="/contact"
           size="lg"
         >
-          {primaryAction.label}
-          <IconArrowRight slot="icon-right" />
+          Plan een gratis kennismaking
+          <AppIcon
+            name="arrow-right"
+            class="size-4 transition-transform group-hover:translate-x-0.5"
+          />
         </AppButton>
         <AppButton
-          href={secondaryAction.href}
+          href="/aanbod"
           size="lg"
           variant="secondary"
         >
-          {secondaryAction.label}
+          Bekijk pakketten & prijzen
         </AppButton>
       </div>
 
-      <p class="mt-8 flex items-center gap-2 text-base text-muted">
-        <span
-          class="flex -space-x-2"
-          aria-hidden="true"
-        >
-          <span class="size-7 rounded-full border-2 border-default bg-brand-300"></span>
-          <span class="size-7 rounded-full border-2 border-default bg-brand-500"></span>
-          <span class="size-7 rounded-full border-2 border-default bg-neutral-700"></span>
-        </span>
-        Een klein team voor grote ideeën.
-      </p>
+      <ul class="mt-10 flex flex-col gap-3 text-sm text-fg-muted sm:flex-row sm:flex-wrap sm:gap-x-6">
+        {
+          benefits.map((benefit) => (
+            <li class="flex items-center gap-2">
+              <AppIcon
+                name="check"
+                class="size-4 text-primary"
+              />
+              {benefit}
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
-    <div class="relative mx-auto w-full max-w-lg lg:max-w-none">
-      <div class="absolute -inset-5 -z-10 rotate-3 rounded-3xl bg-brand-200/60"></div>
-      <div class="overflow-hidden rounded-2xl border border-border-default bg-elevated p-4 shadow-xl sm:p-6">
-        <div class="flex items-center justify-between border-b border-border-default pb-4">
-          <span class="font-display text-lg font-bold text-highlighted">Vibefusion</span>
-          <span class="rounded-full bg-success-subtle px-3 py-1 text-xs font-bold text-success">Beschikbaar</span>
+    <!-- Illustrative example website -->
+    <div
+      class="relative mx-auto w-full max-w-xl lg:max-w-none"
+      aria-hidden="true"
+    >
+      <div class="overflow-hidden rounded-xl border border-line bg-surface shadow-xl">
+        <div class="flex items-center gap-2 border-b border-line bg-subtle px-4 py-3">
+          <span class="size-2.5 rounded-full bg-neutral-300"></span>
+          <span class="size-2.5 rounded-full bg-neutral-300"></span>
+          <span class="size-2.5 rounded-full bg-neutral-300"></span>
+          <span class="ml-3 flex-1 truncate rounded-md bg-surface px-3 py-1 text-xs text-fg-subtle ring-1 ring-line">
+            bistrodelinde.be
+          </span>
         </div>
-        <div class="mt-6 rounded-xl bg-brand-950 p-6 text-primary-foreground sm:p-8">
-          <p class="text-sm font-bold tracking-widest text-brand-300 uppercase">Gemaakt om te groeien</p>
-          <p class="mt-10 max-w-xs font-display text-3xl leading-tight font-bold sm:text-4xl">
-            Een online thuisbasis waar je trots op bent.
+
+        <div
+          class="relative h-44 bg-[radial-gradient(circle_at_30%_30%,#f3c98b,transparent_55%),radial-gradient(circle_at_80%_70%,#7a3e2a,transparent_60%),linear-gradient(135deg,#3b2418,#1c120c)] p-6 sm:h-52"
+        >
+          <div class="flex items-center justify-between text-[0.6875rem] text-white/80">
+            <span class="font-semibold tracking-widest text-white uppercase">De Linde</span>
+            <span class="hidden gap-4 sm:flex"><span>Menu</span><span>Over ons</span><span>Contact</span></span>
+          </div>
+          <p class="mt-8 max-w-56 text-2xl leading-tight font-semibold text-white">
+            Seizoenskeuken in het hart van Halen
           </p>
-          <div
-            class="mt-8 flex items-end gap-2"
-            aria-hidden="true"
-          >
-            <span class="h-8 flex-1 rounded-t-sm bg-brand-300"></span>
-            <span class="h-14 flex-1 rounded-t-sm bg-brand-400"></span>
-            <span class="h-10 flex-1 rounded-t-sm bg-brand-500"></span>
-            <span class="h-20 flex-1 rounded-t-sm bg-brand-200"></span>
-            <span class="h-16 flex-1 rounded-t-sm bg-brand-400"></span>
+          <span class="mt-4 inline-flex rounded-md bg-white px-3 py-1.5 text-[0.6875rem] font-medium text-neutral-900">
+            Reserveer een tafel
+          </span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 p-5">
+          <div class="col-span-2 space-y-2.5">
+            <p class="text-xs font-semibold text-fg">Menu van de week</p>
+            <div class="flex justify-between text-[0.6875rem] text-fg-muted">
+              <span>Asperges op Vlaamse wijze</span><span>€ 18</span>
+            </div>
+            <div class="flex justify-between text-[0.6875rem] text-fg-muted">
+              <span>Lamsrug, jus van tijm</span><span>€ 29</span>
+            </div>
+            <div class="flex justify-between text-[0.6875rem] text-fg-muted">
+              <span>Dame blanche</span><span>€ 9</span>
+            </div>
+          </div>
+          <div class="rounded-lg bg-subtle p-3 text-[0.6875rem] text-fg-muted">
+            <p class="font-semibold text-fg">Open</p>
+            <p class="mt-1.5">Wo – Zo</p>
+            <p>11u30 – 22u</p>
           </div>
         </div>
-        <div class="mt-4 grid grid-cols-2 gap-4">
-          <div class="rounded-xl bg-accented p-4">
-            <p class="text-sm text-muted">Van idee tot live</p>
-            <p class="mt-1 font-display text-2xl font-bold text-highlighted">Samen</p>
-          </div>
-          <div class="rounded-xl bg-primary p-4 text-primary-foreground">
-            <p class="text-sm text-brand-100">Focus op</p>
-            <p class="mt-1 font-display text-2xl font-bold">Impact</p>
-          </div>
-        </div>
+      </div>
+
+      <!-- Floating CMS notification -->
+      <div
+        class="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-xl border border-line bg-surface/95 p-3.5 pr-5 shadow-lg backdrop-blur sm:-left-8"
+      >
+        <span class="flex size-9 items-center justify-center rounded-lg bg-success-50 text-success-600">
+          <AppIcon
+            name="check"
+            class="size-4"
+          />
+        </span>
+        <span>
+          <span class="block text-sm font-medium text-fg">Menu bijgewerkt</span>
+          <span class="block text-xs text-fg-subtle">Zelf aangepast via je beheerpaneel</span>
+        </span>
+      </div>
+
+      <div
+        class="absolute -top-4 -right-3 hidden items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-fg shadow-md sm:flex"
+      >
+        <AppIcon
+          name="zap"
+          class="size-3.5 text-primary"
+        />
+        Laadt in &lt; 1 seconde
       </div>
     </div>
   </div>

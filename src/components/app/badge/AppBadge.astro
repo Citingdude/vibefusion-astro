@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+interface Props extends HTMLAttributes<'span'> {
+  variant?: 'brand' | 'neutral' | 'success' | 'inverted'
+  dot?: boolean
+}
+
+const { variant = 'brand', dot = false, class: className, ...attributes } = Astro.props
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium',
+    {
+      brand: 'bg-primary-soft text-primary-strong ring-1 ring-primary-muted ring-inset',
+      neutral: 'bg-muted text-fg-muted',
+      success: 'bg-success-50 text-success-700',
+      inverted: 'bg-white/10 text-white ring-1 ring-white/15 ring-inset',
+    }[variant],
+    className,
+  ]}
+  {...attributes}
+>
+  {
+    dot && (
+      <span
+        class="size-1.5 rounded-full bg-current"
+        aria-hidden="true"
+      />
+    )
+  }
+  <slot />
+</span>

@@ -1,39 +1,60 @@
 ---
+import AppButton from '@/components/app/button/AppButton.astro'
+import AppIcon from '@/components/app/icon/AppIcon.astro'
 import AppLogo from '@/components/app/logo/AppLogo.astro'
 import AppNav from '@/components/app/nav/AppNav.astro'
-import IconMenu from '@/components/icons/IconMenu.astro'
 ---
 
 <header
-  class="border-b border-border-default bg-background py-2"
+  class="sticky top-0 z-50 border-b border-line/80 bg-canvas/85 backdrop-blur-lg backdrop-saturate-150"
   data-header
 >
-  <div class="container flex items-center justify-between">
+  <div class="wrapper flex h-16 items-center justify-between gap-6">
     <AppLogo />
 
-    <div class="hidden items-center gap-8 lg:flex">
+    <div class="hidden items-center gap-4 md:flex">
       <AppNav />
+      <AppButton
+        href="/contact"
+        size="sm"
+      >
+        Gratis kennismaking
+      </AppButton>
     </div>
 
     <button
-      class="inline-flex size-11 items-center justify-center rounded-md text-default transition-colors hover:bg-primary-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus lg:hidden"
+      class="-mr-2 inline-flex size-10 items-center justify-center rounded-md text-fg transition-colors hover:bg-muted md:hidden"
       type="button"
       aria-expanded="false"
       aria-controls="mobile-navigation"
-      aria-label="Open navigation menu"
+      aria-label="Menu openen"
       data-menu-toggle
     >
-      <IconMenu class="size-6" />
+      <AppIcon
+        name="menu"
+        data-icon-open
+      />
+      <AppIcon
+        name="x"
+        class="hidden"
+        data-icon-close
+      />
     </button>
   </div>
 
   <div
     id="mobile-navigation"
-    class="hidden border-t border-border-default lg:hidden"
+    class="hidden border-t border-line md:hidden"
     data-mobile-menu
   >
-    <div class="container py-5">
-      <AppNav />
+    <div class="wrapper flex flex-col gap-4 py-4">
+      <AppNav layout="vertical" />
+      <AppButton
+        href="/contact"
+        class="w-full"
+      >
+        Gratis kennismaking
+      </AppButton>
     </div>
   </div>
 </header>
@@ -42,18 +63,17 @@ import IconMenu from '@/components/icons/IconMenu.astro'
   const header = document.querySelector<HTMLElement>('[data-header]')
   const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]')
   const menu = header?.querySelector<HTMLElement>('[data-mobile-menu]')
+  const iconOpen = toggle?.querySelector('[data-icon-open]')
+  const iconClose = toggle?.querySelector('[data-icon-close]')
 
-  const closeMenu = () => {
-    menu?.classList.add('hidden')
-    toggle?.setAttribute('aria-expanded', 'false')
-    toggle?.setAttribute('aria-label', 'Open navigation menu')
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open)
+    iconOpen?.classList.toggle('hidden', open)
+    iconClose?.classList.toggle('hidden', !open)
+    toggle?.setAttribute('aria-expanded', String(open))
+    toggle?.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen')
   }
 
-  toggle?.addEventListener('click', () => {
-    const isOpen = menu?.classList.toggle('hidden') === false
-    toggle.setAttribute('aria-expanded', String(isOpen))
-    toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu')
-  })
-
-  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu))
+  toggle?.addEventListener('click', () => setOpen(menu?.classList.contains('hidden') ?? false))
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)))
 </script>

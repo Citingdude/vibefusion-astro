@@ -1,25 +1,20 @@
 ---
-import BlockContactStart from '@/components/blocks/BlockContactStart.astro'
+import BlockContact from '@/components/blocks/BlockContact.astro'
+import BlockFaq from '@/components/blocks/BlockFaq.astro'
 import BlockPageHero from '@/components/blocks/BlockPageHero.astro'
-import BlockProjectPrinciples from '@/components/blocks/BlockProjectPrinciples.astro'
+import { site } from '@/data/site'
 import Layout from '@/layouts/Layout.astro'
 ---
 
 <Layout
-  title="Contact — start een project met Vibefusion"
-  description="Heb je een idee voor een nieuwe website of digitale ervaring? Vertel Vibefusion waar je naartoe wilt."
+  title="Contact"
+  description={`Plan een gratis kennismaking met ${site.name}. Websites voor lokale zaken in ${site.region}.`}
 >
   <BlockPageHero
     eyebrow="Contact"
-    title="Vertel ons waar je naartoe wilt."
-    description="Een nieuwe website, een merk dat niet meer past of gewoon een idee dat blijft terugkomen? We denken graag met je mee over de slimste volgende stap."
-    primaryAction={{ label: 'Bereid je project voor', href: '#project' }}
-    variant="brand"
+    title="Laten we kennismaken."
+    description="Vertel ons over je zaak en wat je zoekt. Binnen het eerste gesprek weet je welk pakket bij je past en wat het kost."
   />
-  <BlockContactStart />
-  <BlockProjectPrinciples
-    eyebrow="Wat je van ons mag verwachten"
-    title="Een eerlijk gesprek, zonder verkooppraat."
-    description="We luisteren naar je vraag, delen onze eerste kijk en maken duidelijk wat een passende volgende stap kan zijn. Ook als dat iets anders is dan je vooraf dacht."
-  />
+  <BlockContact />
+  <BlockFaq />
 </Layout>

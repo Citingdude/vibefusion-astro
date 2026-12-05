@@ -1,0 +1,99 @@
+---
+import AppIcon from '@/components/app/icon/AppIcon.astro'
+import { site } from '@/data/site'
+
+const channels = [
+  {
+    icon: 'mail',
+    label: 'E-mail',
+    value: site.email,
+    href: `mailto:${site.email}`,
+    hint: 'We antwoorden meestal binnen één werkdag.', // TODO: confirm response time
+  },
+  {
+    icon: 'phone',
+    label: 'Telefoon',
+    value: site.phone,
+    href: `tel:${site.phone.replace(/\s/g, '')}`,
+    hint: 'Liever even bellen? Dat kan ook.',
+  },
+  {
+    icon: 'map-pin',
+    label: 'Regio',
+    value: site.region,
+    hint: 'We komen graag langs op je zaak.',
+  },
+] as const
+
+const prompts = [
+  'Wat voor zaak heb je en wie zijn je klanten?',
+  'Heb je al een website of domeinnaam?',
+  'Wil je zelf inhoud kunnen aanpassen?',
+  'Is er een deadline, zoals een opening of nieuw seizoen?',
+]
+---
+
+<section class="section">
+  <div class="wrapper grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+    <div>
+      <h2 class="text-2xl">Neem rechtstreeks contact op</h2>
+      <p class="mt-3 text-fg-muted">
+        Kies wat jou het makkelijkst lijkt. Het eerste gesprek is altijd gratis en vrijblijvend.
+      </p>
+
+      <ul class="mt-8 grid gap-4">
+        {
+          channels.map((channel) => {
+            const Tag = 'href' in channel ? 'a' : 'div'
+            return (
+              <li>
+                <Tag
+                  href={'href' in channel ? channel.href : undefined}
+                  class:list={[
+                    'group flex items-start gap-4 rounded-xl border border-line bg-surface p-5 shadow-xs',
+                    'href' in channel &&
+                      'transition-[border-color,box-shadow] hover:border-primary-muted hover:shadow-md',
+                  ]}
+                >
+                  <span class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                    <AppIcon name={channel.icon} />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-sm text-fg-subtle">{channel.label}</span>
+                    <span class="mt-0.5 block truncate font-medium text-fg">{channel.value}</span>
+                    <span class="mt-1 block text-sm text-fg-muted">{channel.hint}</span>
+                  </span>
+                  {'href' in channel && (
+                    <AppIcon
+                      name="arrow-right"
+                      class="mt-1 size-4 text-fg-subtle transition-transform group-hover:translate-x-0.5"
+                    />
+                  )}
+                </Tag>
+              </li>
+            )
+          })
+        }
+      </ul>
+    </div>
+
+    <aside class="h-fit rounded-2xl border border-line bg-subtle p-6 sm:p-8">
+      <h2 class="text-lg">Handig om alvast te vertellen</h2>
+      <p class="mt-2 text-sm text-fg-muted">
+        Je hoeft nog niet alles te weten. Deze vragen helpen om snel tot de kern te komen.
+      </p>
+      <ol class="mt-6 space-y-4">
+        {
+          prompts.map((prompt, index) => (
+            <li class="flex gap-3">
+              <span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface font-mono text-xs text-primary ring-1 ring-line">
+                {index + 1}
+              </span>
+              <span class="text-[0.9375rem] text-fg">{prompt}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </aside>
+  </div>
+</section>

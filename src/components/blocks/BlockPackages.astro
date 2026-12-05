@@ -1,0 +1,111 @@
+---
+import AppBadge from '@/components/app/badge/AppBadge.astro'
+import AppButton from '@/components/app/button/AppButton.astro'
+import AppIcon from '@/components/app/icon/AppIcon.astro'
+import AppSectionHeader from '@/components/app/section/AppSectionHeader.astro'
+import { euro, packages } from '@/data/site'
+
+interface Props {
+  /** Show a link to the full offer page under the cards. */
+  showOfferLink?: boolean
+  headingLevel?: 'h1' | 'h2'
+}
+
+const { showOfferLink = false, headingLevel = 'h2' } = Astro.props
+---
+
+<section
+  id="pakketten"
+  class="section"
+>
+  <div class="wrapper">
+    <AppSectionHeader
+      as={headingLevel}
+      align="center"
+      eyebrow="Pakketten"
+      title="Twee pakketten. Duidelijke prijzen."
+      description="Kies hoe je met je website wil werken: wij zorgen voor alles, of je past zelf je inhoud aan. Na een kennismaking krijg je altijd een vaste prijs."
+    />
+
+    <div class="mx-auto mt-14 grid max-w-4xl gap-6 md:grid-cols-2">
+      {
+        packages.map((pkg) => (
+          <article
+            id={pkg.id}
+            class:list={[
+              'relative flex scroll-mt-24 flex-col rounded-2xl p-8',
+              pkg.highlighted
+                ? 'bg-ink text-white shadow-xl ring-1 ring-neutral-800'
+                : 'border border-line bg-surface shadow-sm',
+            ]}
+          >
+            <div class="flex items-center justify-between gap-4">
+              <h3 class:list={['text-xl', pkg.highlighted && 'text-white']}>{pkg.name}</h3>
+              {pkg.highlighted && <AppBadge variant="inverted">Met beheerpaneel</AppBadge>}
+            </div>
+            <p class:list={['mt-3 leading-relaxed', pkg.highlighted ? 'text-neutral-300' : 'text-fg-muted']}>
+              {pkg.summary}
+            </p>
+
+            <p class="mt-8 flex items-baseline gap-2">
+              <span class:list={['text-sm', pkg.highlighted ? 'text-neutral-400' : 'text-fg-subtle']}>vanaf</span>
+              <span class="text-4xl font-semibold tracking-tight">{euro(pkg.price)}</span>
+              <span class:list={['text-sm', pkg.highlighted ? 'text-neutral-400' : 'text-fg-subtle']}>excl. btw</span>
+            </p>
+            <p class:list={['mt-2 text-sm', pkg.highlighted ? 'text-neutral-400' : 'text-fg-subtle']}>
+              Ideaal voor: {pkg.idealFor}
+            </p>
+
+            <ul
+              class:list={[
+                'mt-8 space-y-3 border-t pt-8 text-[0.9375rem]',
+                pkg.highlighted ? 'border-neutral-800' : 'border-line',
+              ]}
+            >
+              {pkg.features.map((feature) => (
+                <li class="flex gap-3">
+                  <AppIcon
+                    name="check"
+                    class:list={['mt-0.5 size-4.5', pkg.highlighted ? 'text-brand-300' : 'text-primary']}
+                  />
+                  <span class={pkg.highlighted ? 'text-neutral-200' : 'text-fg'}>{feature}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-auto pt-10">
+              <AppButton
+                href="/contact"
+                variant={pkg.highlighted ? 'inverted' : 'secondary'}
+                class="w-full"
+              >
+                Kies {pkg.name}
+              </AppButton>
+              <p class:list={['mt-4 text-center text-xs', pkg.highlighted ? 'text-neutral-500' : 'text-fg-subtle']}>
+                {pkg.tech}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    {
+      showOfferLink && (
+        <p class="mt-10 text-center text-sm text-fg-muted">
+          Benieuwd naar de verschillen of extra diensten zoals hosting?{' '}
+          <a
+            href="/aanbod"
+            class="inline-flex items-center gap-1 font-medium text-primary-strong hover:underline"
+          >
+            Bekijk het volledige aanbod
+            <AppIcon
+              name="arrow-right"
+              class="size-3.5"
+            />
+          </a>
+        </p>
+      )
+    }
+  </div>
+</section>

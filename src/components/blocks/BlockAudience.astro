@@ -1,0 +1,30 @@
+---
+import AppIcon from '@/components/app/icon/AppIcon.astro'
+import AppSectionHeader from '@/components/app/section/AppSectionHeader.astro'
+import { audiences } from '@/data/site'
+---
+
+<section class="section border-t border-line bg-subtle">
+  <div class="wrapper">
+    <AppSectionHeader
+      eyebrow="Voor wie"
+      title="Gemaakt voor lokale ondernemers."
+      description="Je bent goed in wat je doet. Je website moet dat ook laten zien, zodat nieuwe klanten je vinden en meteen weten waarom ze bij jou moeten zijn."
+    />
+
+    <div class="mt-12 grid gap-4 md:grid-cols-3 lg:gap-6">
+      {
+        audiences.map((audience) => (
+          <article class="rounded-xl border border-line bg-surface p-6 shadow-xs lg:p-8">
+            <span class="flex size-11 items-center justify-center rounded-lg bg-primary-soft text-primary ring-1 ring-primary-muted ring-inset">
+              <AppIcon name={audience.icon} />
+            </span>
+            <h3 class="mt-6 text-lg">{audience.title}</h3>
+            <p class="mt-2 leading-relaxed text-fg-muted">{audience.description}</p>
+            <p class="mt-5 border-t border-line pt-4 text-sm text-fg-subtle">{audience.examples}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

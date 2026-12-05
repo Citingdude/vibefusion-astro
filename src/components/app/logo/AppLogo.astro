@@ -1,21 +1,22 @@
 ---
 interface Props {
   variant?: 'default' | 'light'
+  class?: string
 }
 
-const { variant = 'default' } = Astro.props
-const linkClass =
-  'flex w-full max-w-48 rounded-md p-3 ease-out active:scale-98 transition-[background-color,transform] duration-100 focus-visible:outline-primary ' +
-  (variant === 'light' ? 'hover:bg-neutral-800' : 'hover:bg-brand-subtle')
+const { variant = 'default', class: className } = Astro.props
 ---
 
 <a
-  class={linkClass}
   href="/"
+  aria-label="Vibefusion — naar de homepage"
+  class:list={['-m-1.5 flex w-40 rounded-md p-1.5 sm:w-44', className]}
 >
   <svg
     viewBox="0 0 502.7 54"
-    class={variant === 'light' ? 'text-neutral-0' : 'text-neutral-900'}
+    class:list={['h-auto w-full', variant === 'light' ? 'text-white' : 'text-neutral-900']}
+    role="img"
+    aria-label="Vibefusion"
   >
     <path
       class="fill-current"

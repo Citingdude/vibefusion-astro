@@ -1,0 +1,19 @@
+---
+import BlockCta from '@/components/blocks/BlockCta.astro'
+import BlockPageHero from '@/components/blocks/BlockPageHero.astro'
+import BlockProjects from '@/components/blocks/BlockProjects.astro'
+import Layout from '@/layouts/Layout.astro'
+---
+
+<Layout
+  title="Werk"
+  description="Websites die Vibefusion bouwde voor restaurants, winkels en zelfstandigen."
+>
+  <BlockPageHero
+    eyebrow="Werk"
+    title="Websites voor echte, lokale zaken."
+    description="Elke website is op maat gemaakt, snel en eenvoudig in gebruik. Hier vind je een selectie van ons werk."
+  />
+  <BlockProjects showHeader={false} />
+  <BlockCta title="Jouw zaak hier tussen?" />
+</Layout>

@@ -1,0 +1,78 @@
+---
+import AppIcon from '@/components/app/icon/AppIcon.astro'
+import AppSectionHeader from '@/components/app/section/AppSectionHeader.astro'
+import { comparison, packages } from '@/data/site'
+---
+
+<section class="section border-t border-line bg-subtle">
+  <div class="wrapper">
+    <AppSectionHeader
+      align="center"
+      eyebrow="Vergelijken"
+      title="Welk pakket past bij jou?"
+      description="Het grootste verschil: wie past de inhoud aan? Verandert je info zelden, dan is Essentieel perfect. Wil je zelf aan de slag, kies dan Flexibel."
+    />
+
+    <div class="mx-auto mt-12 max-w-3xl overflow-x-auto rounded-xl border border-line bg-surface shadow-xs">
+      <table class="w-full min-w-lg text-left text-sm">
+        <thead>
+          <tr class="border-b border-line">
+            <th
+              scope="col"
+              class="px-5 py-4 font-medium text-fg-subtle"
+            >
+              <span class="sr-only">Kenmerk</span>
+            </th>
+            {
+              packages.map((pkg) => (
+                <th
+                  scope="col"
+                  class="w-40 px-5 py-4 text-center font-semibold text-fg"
+                >
+                  {pkg.name}
+                </th>
+              ))
+            }
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          {
+            comparison.map((row) => (
+              <tr>
+                <th
+                  scope="row"
+                  class="px-5 py-3.5 font-normal text-fg-muted"
+                >
+                  {row.label}
+                </th>
+                {row.values.map((value) => (
+                  <td class="px-5 py-3.5 text-center">
+                    {value === true ? (
+                      <>
+                        <AppIcon
+                          name="check"
+                          class="mx-auto size-4.5 text-primary"
+                        />
+                        <span class="sr-only">Inbegrepen</span>
+                      </>
+                    ) : value === false ? (
+                      <>
+                        <AppIcon
+                          name="minus"
+                          class="mx-auto size-4 text-neutral-300"
+                        />
+                        <span class="sr-only">Niet inbegrepen</span>
+                      </>
+                    ) : (
+                      <span class="text-fg">{value}</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

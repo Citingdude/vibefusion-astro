@@ -1,57 +1,109 @@
 ---
+import AppIcon from '@/components/app/icon/AppIcon.astro'
 import AppLogo from '@/components/app/logo/AppLogo.astro'
+import { navigation, packages, site } from '@/data/site'
 
 const year = new Date().getFullYear()
+const linkClass = 'text-sm text-neutral-400 transition-colors hover:text-white'
 ---
 
-<footer class="bg-neutral-950 text-neutral-0">
-  <div class="container py-12 sm:py-16">
-    <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-      <AppLogo variant="light" />
+<footer class="bg-ink text-white">
+  <div class="wrapper py-16">
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div class="max-w-xs">
+        <AppLogo variant="light" />
+        <p class="mt-5 text-sm leading-relaxed text-neutral-400">
+          Snelle, professionele websites voor restaurants, winkels en zelfstandigen in {site.region}.
+        </p>
+      </div>
 
-      <nav aria-label="Footer navigation">
-        <ul class="flex flex-wrap gap-x-6 gap-y-3 text-lg text-neutral-300">
+      <div>
+        <p class="text-sm font-medium text-white">Navigatie</p>
+        <ul class="mt-4 space-y-3">
+          {
+            navigation.map((item) => (
+              <li>
+                <a
+                  class={linkClass}
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-sm font-medium text-white">Pakketten</p>
+        <ul class="mt-4 space-y-3">
+          {
+            packages.map((pkg) => (
+              <li>
+                <a
+                  class={linkClass}
+                  href={`/aanbod#${pkg.id}`}
+                >
+                  {pkg.name}
+                </a>
+              </li>
+            ))
+          }
           <li>
             <a
-              class="transition-colors hover:text-neutral-0 focus-visible:text-neutral-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-300"
-              href="/websites"
-              >Websites</a
+              class={linkClass}
+              href="/aanbod#extra"
             >
-          </li>
-          <li>
-            <a
-              class="transition-colors hover:text-neutral-0 focus-visible:text-neutral-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-300"
-              href="/cases"
-              >Cases</a
-            >
-          </li>
-          <li>
-            <a
-              class="transition-colors hover:text-neutral-0 focus-visible:text-neutral-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-300"
-              href="/werkwijze"
-              >Werkwijze</a
-            >
-          </li>
-          <li>
-            <a
-              class="transition-colors hover:text-neutral-0 focus-visible:text-neutral-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-300"
-              href="/over-ons"
-              >Over ons</a
-            >
-          </li>
-          <li>
-            <a
-              class="transition-colors hover:text-neutral-0 focus-visible:text-neutral-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-300"
-              href="/contact"
-              >Contact</a
-            >
+              Hosting & onderhoud
+            </a>
           </li>
         </ul>
-      </nav>
+      </div>
+
+      <div>
+        <p class="text-sm font-medium text-white">Contact</p>
+        <ul class="mt-4 space-y-3">
+          <li>
+            <a
+              class:list={[linkClass, 'flex items-center gap-2.5']}
+              href={`mailto:${site.email}`}
+            >
+              <AppIcon
+                name="mail"
+                class="size-4"
+              />
+              {site.email}
+            </a>
+          </li>
+          <li>
+            <a
+              class:list={[linkClass, 'flex items-center gap-2.5']}
+              href={`tel:${site.phone.replace(/\s/g, '')}`}
+            >
+              <AppIcon
+                name="phone"
+                class="size-4"
+              />
+              {site.phone}
+            </a>
+          </li>
+          <li class="flex items-center gap-2.5 text-sm text-neutral-400">
+            <AppIcon
+              name="map-pin"
+              class="size-4"
+            />
+            {site.region}
+          </li>
+        </ul>
+      </div>
     </div>
 
-    <div class="mt-10 border-t border-neutral-800 pt-6 text-sm text-neutral-400">
-      <p>© {year} Vibefusion. All rights reserved.</p>
+    <div
+      class="mt-14 flex flex-col gap-2 border-t border-neutral-800 pt-6 text-xs text-neutral-500 sm:flex-row sm:justify-between"
+    >
+      <p>© {year} {site.name}</p>
+      <p>BTW {site.vat}</p>
     </div>
   </div>
 </footer>
