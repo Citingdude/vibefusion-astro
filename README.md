@@ -1,43 +1,18 @@
-# Astro Starter Kit: Minimal
+# Vibefusion website
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+The Vibefusion marketing site, built with [Astro](https://astro.build) and Tailwind CSS and served with the Node adapter.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Business, brand and content decisions are in [docs/business-context.md](docs/business-context.md). Editable site content (prices, packages, projects, FAQ, contact details) lives in `src/data/site.ts`.
 
-## 🚀 Project Structure
+## Development
 
-Inside of your Astro project, you'll see the following folders and files:
+Requires Node `>=22.12.0` and pnpm.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command          | Action                                      |
+| :--------------- | :------------------------------------------ |
+| `pnpm install`   | Install dependencies                        |
+| `pnpm dev`       | Start the dev server at `localhost:4321`    |
+| `pnpm build`     | Build the production site to `./dist/`      |
+| `pnpm preview`   | Preview the build locally                   |
+| `pnpm lint`      | Lint with ESLint                            |
+| `pnpm typecheck` | Type-check with `astro check`               |
